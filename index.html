@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bakdaulet — aspiring engineer and student at KTL Kokshetau.">
+  <title>Bakdaulet — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f2eb; --ink: #1a1917; --muted: #6e6a63;
+      --line: #e2ddd3; --card: #ece7dd; --accent: #8a6b4f;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    .site-header { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { font: 30px var(--serif); letter-spacing: -.5px; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 30px; align-items: center; }
+    nav a, .header-location { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    nav a:hover, .header-location:hover { color: var(--ink); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: transparent; padding: 8px 12px; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 70px; padding: 90px 0 100px; }
+    .eyebrow, .kicker { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; }
+    .eyebrow:before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+    h1 { font: clamp(64px, 8vw, 104px)/.98 var(--serif); letter-spacing: -.045em; font-weight: 400; margin: 25px 0 22px; }
+    h1 em { color: var(--accent); font-weight: 400; }
+    .hero-tagline { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
+    .hero-copy { max-width: 590px; }
+    .hero-copy > p:not(.hero-tagline) { max-width: 480px; font-size: 14px; color: var(--muted); }
+    .hero-links { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 18px; padding: 13px 18px; border: 1px solid var(--ink); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; transition: .25s; }
+    .btn-dark { background: var(--ink); color: var(--paper); }
+    .btn:hover { transform: translateY(-3px); }
+    .portrait-wrap { position: relative; max-width: 360px; justify-self: end; width: 100%; }
+    .portrait { aspect-ratio: 4/5; background: #ded7ca; border: 1px solid var(--line); padding: 9px; position: relative; overflow: hidden; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.72); }
+    .portrait-note { position: absolute; left: -25px; bottom: 30px; background: var(--paper); border: 1px solid var(--line); padding: 12px 16px; font: italic 18px var(--serif); }
+    .portrait-index { position: absolute; right: -18px; top: 22px; writing-mode: vertical-rl; font-size: 9px; letter-spacing: .15em; color: var(--muted); }
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 40px; }
+    h2 { font: clamp(42px, 5vw, 62px)/1.05 var(--serif); font-weight: 400; letter-spacing: -.025em; margin: 10px 0 0; }
+    .section-intro { max-width: 330px; color: var(--muted); font-size: 12px; margin: 0; }
+    .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 0 50px; background: var(--card); padding: 30px 34px; }
+    .fact { display: grid; grid-template-columns: 130px 1fr; gap: 15px; padding: 15px 0; border-bottom: 1px solid #dcd5c9; }
+    .fact:nth-last-child(-n+2) { border-bottom: 0; }
+    .fact span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+    .fact strong { font-size: 12px; font-weight: 600; }
+    .story-list { border-top: 1px solid var(--line); }
+    .chapter { border-bottom: 1px solid var(--line); }
+    .chapter-button { width: 100%; border: 0; background: transparent; padding: 24px 0; display: grid; grid-template-columns: 70px 1fr 30px; text-align: left; align-items: center; cursor: pointer; color: var(--ink); }
+    .chapter-no { font-size: 10px; color: var(--muted); letter-spacing: .1em; }
+    .chapter-title { font: 32px var(--serif); }
+    .chapter-icon { font-size: 22px; transition: transform .25s; text-align: right; }
+    .chapter.open .chapter-icon { transform: rotate(45deg); }
+    .chapter-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .chapter.open .chapter-content { grid-template-rows: 1fr; }
+    .chapter-inner { overflow: hidden; }
+    .chapter-inner p, .chapter-inner ul { max-width: 760px; color: var(--muted); font-size: 13px; margin: 0 0 22px 70px; padding-left: 0; }
+    .chapter-inner ul { padding-left: 18px; }
+    .chapter-inner li { margin: 7px 0; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill { background: var(--card); padding: 22px; min-height: 170px; }
+    .skill .num { font-size: 10px; color: var(--muted); }
+    .skill h3 { font: 27px var(--serif); margin: 25px 0 5px; font-weight: 400; }
+    .skill p { color: var(--muted); font-size: 11px; margin: 0; }
+    .journal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .journal-card { border: 0; padding: 0; background: none; text-align: left; cursor: pointer; color: var(--ink); }
+    .journal-photo { display: block; width: 100%; aspect-ratio: 4/5; overflow: hidden; background: var(--card); }
+    .journal-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.65); transition: transform .5s, filter .5s; }
+    .journal-card:hover img { transform: scale(1.045); filter: saturate(.95); }
+    .journal-caption { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; font-size: 11px; }
+    .journal-caption span:last-child { color: var(--muted); }
+    .audio-strip { display: flex; align-items: center; gap: 22px; background: var(--card); padding: 22px 26px; }
+    .audio-button { width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; }
+    .audio-label { min-width: 130px; }
+    .audio-label strong { display: block; font-size: 11px; }
+    .audio-label span { font-size: 9px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    .wave { display: flex; align-items: center; gap: 4px; height: 35px; flex: 1; }
+    .wave i { display: block; width: 2px; height: 7px; background: #9b8d7b; border-radius: 2px; }
+    .wave.playing i { animation: wave .75s ease-in-out infinite alternate; }
+    .wave i:nth-child(3n) { animation-delay: .2s; }.wave i:nth-child(4n) { animation-delay: .4s; }.wave i:nth-child(5n) { animation-delay: .1s; }
+    @keyframes wave { to { height: 29px; } }
+    .audio-hint { font-size: 10px; color: var(--muted); }
+    .music-strip { flex-wrap: wrap; }
+    .youtube-player { width: min(100%, 360px); aspect-ratio: 16 / 9; background: #000; }
+    .youtube-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
+    .contact h2 { max-width: 480px; }
+    .contact-links { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .contact-links a { padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 12px; display: flex; justify-content: space-between; }
+    .contact-links a span { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 30px; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: .06em; }
+    .lightbox { position: fixed; inset: 0; background: rgba(20,19,17,.94); z-index: 20; display: none; align-items: center; justify-content: center; padding: 30px; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: min(900px, 90vw); max-height: 84vh; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 22px; right: 28px; border: 1px solid #aaa; color: white; background: transparent; padding: 8px 13px; cursor: pointer; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 600px); }
+      .site-header { height: 70px; }.menu-btn { display: block; }
+      nav { display: none; position: absolute; z-index: 10; top: 69px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 20px 25px; flex-direction: column; align-items: flex-start; gap: 18px; }
+      nav.open { display: flex; }.header-location { display: none; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 50px; padding: 75px 0; }
+      .portrait-wrap { justify-self: center; width: min(78%, 330px); }
+      section { padding: 65px 0; }.section-head { display: block; }.section-intro { margin-top: 18px; }
+      .glance { grid-template-columns: 1fr; padding: 20px; }.fact { grid-template-columns: 115px 1fr; }.fact:nth-last-child(2) { border-bottom: 1px solid #dcd5c9; }
+      .chapter-button { grid-template-columns: 42px 1fr 25px; }.chapter-title { font-size: 27px; }.chapter-inner p, .chapter-inner ul { margin-left: 42px; }
+      .skills { grid-template-columns: 1fr 1fr; }.journal { grid-template-columns: 1fr 1fr; gap: 22px 12px; }
+      .audio-strip { gap: 12px; padding: 16px; }.audio-label { min-width: 100px; }.audio-hint { display: none; }
+      .contact { grid-template-columns: 1fr; gap: 30px; } footer { gap: 15px; flex-wrap: wrap; }
+    }
+    @media (max-width: 390px) { h1 { font-size: 58px; }.fact { grid-template-columns: 1fr; gap: 3px; }.skills { grid-template-columns: 1fr 1fr; }.skill { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="#top">Bakdaulet<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+    <nav id="nav">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#journal">Journal</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="header-location" href="#contact">Kokshetau, KZ ↗</a>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Student · Curious mind · Future engineer</div>
+        <h1>Bakdaulet<br><em>in progress.</em></h1>
+        <p class="hero-tagline">Aspiring Engineer &amp; Student at KTL Kokshetau</p>
+        <p>Learning with intention, building discipline, and exploring how ideas become things that work. This is a small record of my journey so far.</p>
+        <div class="hero-links"><a class="btn btn-dark" href="#about">Explore my story <span>↗</span></a><a class="btn" href="#contact">Get in touch</a></div>
+      </div>
+      <div class="portrait-wrap">
+        <!-- Replace the image URL below with your own portrait photo. -->
+        <div class="portrait"><img src="portrait.jpg" alt="Portrait placeholder for Bakdaulet"></div>
+        <div class="portrait-note">A work in progress.</div><div class="portrait-index">PERSONAL ARCHIVE — 2026</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><div><div class="kicker">01 / Snapshot</div><h2>At a glance.</h2></div><p class="section-intro">A few details that describe where I am, what I enjoy, and what I am working toward.</p></div>
+      <div class="glance">
+        <div class="fact"><span>School</span><strong>KTL Kokshetau · 2023–2028</strong></div>
+        <div class="fact"><span>Current results</span><strong>Top 1 in BTS · Mock UNT 101</strong></div>
+        <div class="fact"><span>Academic targets</span><strong>SAT 1580 · IELTS 8.0</strong></div>
+        <div class="fact"><span>Advanced exams</span><strong>AP Calculus BC 5 · AP Physics 5</strong></div>
+        <div class="fact"><span>UNT goal</span><strong>140 / 140</strong></div>
+        <div class="fact"><span>Chess</span><strong>Elo 740</strong></div>
+        <div class="fact"><span>Hobby</span><strong>Working out · Chess</strong></div>
+        <div class="fact"><span>Languages</span><strong>Kazakh (Native) · Russian (B1–B2) · English (B1–B2)</strong></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head"><div><div class="kicker">02 / The story</div><h2>Small chapters,<br>big direction.</h2></div><p class="section-intro">Open each chapter to learn more about my background, interests, and next steps.</p></div>
+      <div class="story-list">
+        <article class="chapter open">
+          <button class="chapter-button" aria-expanded="true"><span class="chapter-no">01</span><span class="chapter-title">About me</span><span class="chapter-icon">+</span></button>
+          <div class="chapter-content"><div class="chapter-inner"><p>I am Bakdaulet, a student who is curious about how the world works and how technology can improve it. Studying in three different cities in Kazakhstan — Arys, Ekibastuz, and Kokshetau — has taught me to adapt to new environments, meet different people, and keep moving forward. My long-term ambition is to become an engineer who can turn thoughtful ideas into useful solutions.</p></div></div>
+        </article>
+        <article class="chapter">
+          <button class="chapter-button" aria-expanded="false"><span class="chapter-no">02</span><span class="chapter-title">Education</span><span class="chapter-icon">+</span></button>
+          <div class="chapter-content"><div class="chapter-inner"><p>I currently study at Bilim-Innovation Lyceum (KTL) in Kokshetau (2023–2028). Before that, I studied at KTL Arys and KTL Ekibastuz. My main academic focus is Physics and Mathematics. So far, I have achieved Top 1 in BTS (Bilim Tekseru Synagy) and scored 101 on a Physics &amp; Math Mock UNT.</p></div></div>
+        </article>
+        <article class="chapter">
+          <button class="chapter-button" aria-expanded="false"><span class="chapter-no">03</span><span class="chapter-title">Skills &amp; languages</span><span class="chapter-icon">+</span></button>
+          <div class="chapter-content"><div class="chapter-inner"><p>I value analytical thinking, strategic planning, discipline, and adaptability. Chess helps me think several steps ahead and review decisions; working out helps me build consistency and patience.</p><ul><li>Kazakh — Native</li><li>Russian — B1–B2</li><li>English — B1–B2</li></ul></div></div>
+        </article>
+        <article class="chapter">
+          <button class="chapter-button" aria-expanded="false"><span class="chapter-no">04</span><span class="chapter-title">Projects &amp; academic goals</span><span class="chapter-icon">+</span></button>
+          <div class="chapter-content"><div class="chapter-inner"><ul><li><strong>Exam targets:</strong> working systematically toward SAT 1580, IELTS 8.0, AP Calculus BC (5), AP Physics (5), and UNT 140/140.</li><li><strong>Chess improvement:</strong> aiming to move beyond an Elo rating of 740 through regular tactics practice and game analysis.</li><li><strong>First engineering project:</strong> planning a hands-on technical project involving Arduino, 3D modelling, or coding.</li></ul></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><div><div class="kicker">03 / What I bring</div><h2>Skills &amp; interests.</h2></div><p class="section-intro">A mix of habits and interests that shape the way I learn and solve problems.</p></div>
+      <div class="skills">
+        <article class="skill"><span class="num">01 — MIND</span><h3>Analytical thinking</h3><p>Breaking complex problems into clear steps.</p></article>
+        <article class="skill"><span class="num">02 — STRATEGY</span><h3>Chess</h3><p>Planning ahead, learning from mistakes. Elo 740.</p></article>
+        <article class="skill"><span class="num">03 — DISCIPLINE</span><h3>Training</h3><p>Building consistency through working out.</p></article>
+        <article class="skill"><span class="num">04 — GROWTH</span><h3>Adaptability</h3><p>Staying open to new places and challenges.</p></article>
+      </div>
+    </section>
+
+    <section id="journal">
+      <div class="section-head"><div><div class="kicker">04 / Photo journal</div><h2>Notes from<br>everyday life.</h2></div><p class="section-intro">A few moments around learning, hobbies, and the places that are part of my story. Select a photo to view it.</p></div>
+      <div class="journal">
+        <button class="journal-card" data-full="dombra.jpg"><span class="journal-photo"><img src="dombra.jpg" alt="Bakdaulet playing the dombra"></span><span class="journal-caption"><span>Music &amp; culture</span><span>01 / 02</span></span></button>
+        <button class="journal-card" data-full="outdoor.jpg"><span class="journal-photo"><img src="outdoor.jpg" alt="Bakdaulet outdoors with friends"></span><span class="journal-caption"><span>Everyday moments</span><span>02 / 02</span></span></button>
+      </div>
+    </section>
+
+    <section aria-label="Music">
+      <div class="audio-strip music-strip">
+        <div class="audio-label"><strong>Мен қазақтың баласы</strong><span>ASU.Erkebulan.Bauyrzhan · YouTube</span></div>
+        <div class="youtube-player">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/Kt07nsnuaFY?rel=0"
+            title="Мен қазақтың баласы — ASU.Erkebulan.Bauyrzhan"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <span class="audio-hint">Press play to listen. Playback starts only when you choose.</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div><div class="kicker">05 / Say hello</div><h2>Good things start with a <em>conversation.</em></h2><p class="section-intro">Open to learning, thoughtful collaborations, and a friendly game of chess.</p></div>
+        <div class="contact-links">
+          <!-- Contact links -->
+          <a href="mailto:bakdulet760@gmail.com">Email <span>↗</span></a>
+          <a href="https://t.me/Bakdaulet_goe" target="_blank" rel="noopener">Telegram <span>↗</span></a>
+          <a href="https://instagram.com/yourusername" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+          <a href="https://maps.google.com/?q=Kokshetau+Kazakhstan" target="_blank" rel="noopener">Kokshetau, Kazakhstan <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© 2026 BAKDAULET</span><span>MADE WITH CURIOSITY · KOKSHETAU, KAZAKHSTAN</span></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button><img id="lightboxImage" src="" alt="Selected journal photograph">
+  </div>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+
+    // Story accordion
+    document.querySelectorAll('.chapter-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const chapter = button.closest('.chapter');
+        const willOpen = !chapter.classList.contains('open');
+        document.querySelectorAll('.chapter').forEach(item => {
+          item.classList.remove('open');
+          item.querySelector('.chapter-button').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          chapter.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Journal lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const closeLightbox = () => { lightbox.classList.remove('active'); lightboxImage.src = ''; };
+    document.querySelectorAll('.journal-card').forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImage.src = card.dataset.full;
+        lightbox.classList.add('active');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+
+
+  </script>
+</body>
+</html>
