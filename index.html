@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f5f2eb; --ink: #1a1917; --muted: #6e6a63;
-      --line: #e2ddd3; --card: #ece7dd; --accent: #8a6b4f;
+      --paper: #f3f6ff; --ink: #151a2d; --muted: #59627a;
+      --line: #d8def2; --card: #e5ebff; --accent: #4263eb;
       --serif: "Instrument Serif", Georgia, serif;
       --sans: "Inter", Arial, sans-serif;
     }
@@ -80,7 +80,7 @@
     .journal-card:hover img { transform: scale(1.045); filter: saturate(.95); }
     .journal-caption { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; font-size: 11px; }
     .journal-caption span:last-child { color: var(--muted); }
-    .audio-strip { display: flex; align-items: center; gap: 22px; background: var(--card); padding: 22px 26px; }
+    .audio-strip { display: flex; align-items: center; gap: 22px; background: linear-gradient(120deg, #e5ebff, #dce7ff); padding: 22px 26px; }
     .audio-button { width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; }
     .audio-label { min-width: 130px; }
     .audio-label strong { display: block; font-size: 11px; }
@@ -104,6 +104,17 @@
     .lightbox.active { display: flex; }
     .lightbox img { max-width: min(900px, 90vw); max-height: 84vh; object-fit: contain; }
     .lightbox-close { position: absolute; top: 22px; right: 28px; border: 1px solid #aaa; color: white; background: transparent; padding: 8px 13px; cursor: pointer; }
+    /* Smooth, subtle interactions */
+    .btn, .menu-btn, .chapter-button, .journal-card, .contact-links a, .audio-button { transition: transform .22s ease, background-color .22s ease, color .22s ease, box-shadow .22s ease; }
+    .btn:active, .menu-btn:active, .chapter-button:active, .journal-card:active, .contact-links a:active { transform: scale(.97); }
+    .btn:hover { box-shadow: 0 9px 22px rgba(66,99,235,.16); }
+    .btn-dark { background: var(--accent); border-color: var(--accent); color: white; }
+    .contact-links a:hover { color: var(--accent); padding-left: 8px; }
+    .chapter-button:hover .chapter-title { color: var(--accent); }
+    .skill, .fact, .journal-card, .chapter { animation: rise-in .65s both; }
+    .skill:nth-child(2) { animation-delay: .08s; } .skill:nth-child(3) { animation-delay: .16s; } .skill:nth-child(4) { animation-delay: .24s; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 34px, 600px); }
       .site-header { height: 70px; }.menu-btn { display: block; }
@@ -203,17 +214,12 @@
 
     <section aria-label="Music">
       <div class="audio-strip music-strip">
-        <div class="audio-label"><strong>Мен қазақтың баласы</strong><span>ASU.Erkebulan.Bauyrzhan · YouTube</span></div>
-        <div class="youtube-player">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/Kt07nsnuaFY?rel=0"
-            title="Мен қазақтың баласы — ASU.Erkebulan.Bauyrzhan"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen></iframe>
-        </div>
-        <span class="audio-hint">Press play to listen. Playback starts only when you choose.</span>
+        <div class="audio-label"><strong>Мен қазақтың баласы</strong><span>ASU.Erkebulan.Bauyrzhan · Personal audio</span></div>
+        <audio class="portfolio-audio" controls preload="metadata" style="width:min(100%,520px)">
+          <source src="portfolio-music.m4a" type="audio/mp4">
+          Your browser does not support audio playback.
+        </audio>
+        <span class="audio-hint">Press play to listen.</span>
       </div>
     </section>
 
